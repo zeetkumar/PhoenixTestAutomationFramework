@@ -61,6 +61,9 @@ public class CreateJobPayloadDataDao {
 
 
 					""";
+	private CreateJobPayloadDataDao() {
+		
+	}
 
 	public static List<CreateJobBean> getCreateJobPayLoadData() {
 		// I need the connection-----DatabaseManager

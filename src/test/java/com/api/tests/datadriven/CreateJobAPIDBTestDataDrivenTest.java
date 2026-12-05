@@ -30,7 +30,7 @@ public class CreateJobAPIDBTestDataDrivenTest {
 		
 		
 	 
-	   given()
+	  given()
 	  .spec(requestSpecWithAuth(Role.FD, createJobPayload))
 	  .when()
 	  .post("/job/create")
@@ -40,6 +40,7 @@ public class CreateJobAPIDBTestDataDrivenTest {
 	  .body("message",equalTo("Job created successfully. "))
 	  .body("data.mst_service_location_id",equalTo(1))
 	  .body("data.job_number",startsWith("JOB_"));
+	  
 		
 	}     
 }                                                 

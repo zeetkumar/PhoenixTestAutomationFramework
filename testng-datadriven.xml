@@ -13,6 +13,8 @@
              <class name="com.api.tests.datadriven.LoginAPIExcelDataDrivenTest"/>
             <class name="com.api.tests.datadriven.CreateJobAPIExcelTestDataDrivenTest"/>
             <class name="com.api.tests.datadriven.CreateJobAPIDBTestDataDrivenTest"/>
+             <class name="com.api.tests.datadriven.CreateJobAPIWithDBValidationTest"/>
+             <class name="com.api.tests.datadriven.CreateJobAPIWithDBValidationWithResponseModelTest"/>
      
     </classes>
   </test>
