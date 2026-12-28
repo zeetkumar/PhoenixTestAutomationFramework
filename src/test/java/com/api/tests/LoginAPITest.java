@@ -11,8 +11,6 @@ import org.testng.annotations.Test;
 import com.api.services.AuthService;
 import com.dataproviders.api.bean.UserBean;
 
-import io.restassured.response.Response;
-
 public class LoginAPITest {
 
 	private UserBean userCredentials;

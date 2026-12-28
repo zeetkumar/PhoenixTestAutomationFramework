@@ -6,25 +6,26 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 
 import java.io.IOException;
 
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import com.api.services.UserService;
 import com.api.utils.SpecUtil;
 
 public class UserDetailsAPITest {
-	@Test (description="Verify if the Userdetails API response is shown correctly", groups={"api","smoke","regression"})
+	private UserService userService;
+
+	@BeforeMethod(description = "Setting up the UserService instance")
+	public void setup() {
+		userService = new UserService();
+	}
+
+	@Test(description = "Verify if the Userdetails API response is shown correctly", groups = { "api", "smoke",
+			"regression" })
 	public void UserDetailsAPITest() throws IOException {
-		
-	
-		
-		
-	given()
-	.spec(SpecUtil.requestSpecWithAuth(FD))
-    .when()
-    .get("userdetails")
-    .then()
-    .spec(SpecUtil.responseSpec_OK())
-    .and()
-    .body(matchesJsonSchemaInClasspath("response-schema/UserDetailsResponseSchema.json"));
+
+		userService.userDetails(FD).then().spec(SpecUtil.responseSpec_OK()).and()
+				.body(matchesJsonSchemaInClasspath("response-schema/UserDetailsResponseSchema.json"));
 	}
 
 }
