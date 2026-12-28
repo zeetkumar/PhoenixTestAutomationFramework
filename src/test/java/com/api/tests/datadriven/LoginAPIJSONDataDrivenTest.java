@@ -1,15 +1,22 @@
 package com.api.tests.datadriven;
 
-import static com.api.utils.SpecUtil.requestspec;
-import static io.restassured.RestAssured.given;
+import static com.api.utils.SpecUtil.responseSpec_OK;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.Matchers.equalTo;
 
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import com.api.request.model.UserCredentilas;
+import com.api.services.AuthService;
 
 public class LoginAPIJSONDataDrivenTest {
+	
+	private AuthService authService;
+	@BeforeMethod(description="Setting up the Auth Service reference")
+	public void setup() {
+		authService=new AuthService();
+	}
 	
 	
 	
@@ -23,12 +30,9 @@ public class LoginAPIJSONDataDrivenTest {
 	public void loginAPITest(UserCredentilas userCredentilas)  {
 		// Rest Assured Code !
 		
-		
-		given()
-		.spec(requestspec( userCredentilas))
-	    .when()
-        .post("login")
+	authService.login(userCredentilas)
         .then()
+        .spec(responseSpec_OK())
         .body("message",equalTo("Success"))
         .and()
         .body(matchesJsonSchemaInClasspath("response-schema/LoginResponseSchema.json"));
